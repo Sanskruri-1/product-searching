@@ -1,0 +1,52 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.*
+
+# macOS files
+.DS_Store
+_MACOSX/
+
+# Windows files
+Thumbs.db
+
+# VS Code settings
+.vscode/
+
+# Build / distribution
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Databases
+*.db
+*.sqlite3
+
+# Generated output (optional)
+best_products.json
+
+# Ignore cache folders inside modules
+*/__pycache__/
