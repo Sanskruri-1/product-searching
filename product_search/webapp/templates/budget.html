@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Filters & Budget</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🎨 Customize Your Room Filters</h2>
+        <p>Before we show you decor filters, please tell us your estimated <strong>budget</strong>.</p>
+
+        <label for="budget">Enter Your Budget (₹):</label>
+        <input type="number" id="budget" placeholder="e.g. 15000" min="500" step="100">
+
+        <button id="continue-btn">Continue</button>
+        
+        <div id="message" class="message">✅ Budget saved successfully! Redirecting...</div>
+
+    </div>
+
+    <script>
+        const continueBtn = document.getElementById("continue-btn");
+        const message = document.getElementById("message"); // This will now work
+
+        continueBtn.addEventListener("click", async () => {
+            const budgetInput = document.getElementById("budget");
+            const budgetValue = budgetInput.value.trim();
+
+            if (!budgetValue || budgetValue <= 0) {
+                alert("⚠ Please enter a valid budget amount before continuing.");
+                return;
+            }
+
+            try {
+                // This line will now work
+                message.innerText = "🤖 Please wait, AI is finding products...";
+                message.style.color = "#0d47a1";
+                message.style.display = "block";
+                continueBtn.disabled = true;
+                continueBtn.style.backgroundColor = "#aaa";
+
+                const response = await fetch("/api/start-search", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ budget: budgetValue })
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server error, could not find products.");
+                }
+
+                const productResults = await response.json();
+                localStorage.setItem("bestProducts", JSON.stringify(productResults));
+
+                message.innerText = "✅ Products found! Redirecting...";
+                message.style.color = "#2e7d32";
+
+                setTimeout(() => {
+                    window.location.href = "/recommendations";
+                }, 1500);
+
+            } catch (error) {
+                alert("⚠ Error: " + error.message);
+                message.style.display = "none";
+                continueBtn.disabled = false;
+                continueBtn.style.backgroundColor = "#1976d2";
+            }
+        });
+    </script>
+</body>
+</html>
