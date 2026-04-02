@@ -1,0 +1,35 @@
+langchain>=0.3.0 
+
+langchain-core>=0.3.0 
+
+langchain-community>=0.3.0 
+
+langchain-google-genai>=2.0.0 
+
+google-generativeai>=0.7.2 
+
+pydantic>=2.6 
+
+requests>=2.31 
+
+python-dotenv>=1.0.0 
+
+rich>=13.7 
+
+aiohttp>=3.9
+
+flask
+#  set venv in main folder
+#  python 3.13 -m venv venv
+# python -m venv venv
+#  source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+# python -m pip install --upgrade pip setuptools wheel
+# pip install PyYAML
+# pip install -r requirements.txt
+# python -m pro_search.cli
+# python -m scrapper.run_selector
+# pip install flask
+# python.exe -m pip install --upgrade pip
+# pip install -r requirements_pinned.txt 
+
+# python -m webapp.app
